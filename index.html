@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora FINDRISC - Risco de Diabetes Tipo 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0891b2;
+      --primary-dark: #0e7490;
+      --primary-light: #67e8f9;
+      --secondary: #6366f1;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --warning: #f59e0b;
+      --warning-bg: #fef3c7;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --info: #3b82f6;
+      --info-bg: #dbeafe;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #0891b2 0%, #6366f1 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 24px;
+      box-shadow: var(--shadow-xl);
+      max-width: 700px;
+      width: 100%;
+      overflow: hidden;
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      padding: 35px 30px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .header-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-top: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      padding: 20px 30px;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+
+    .progress-count {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--gray-200);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 4px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    /* Questions Section */
+    .questions-section {
+      padding: 30px;
+    }
+
+    .question-card {
+      background: var(--gray-50);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .question-card:hover {
+      border-color: var(--primary-light);
+    }
+
+    .question-card.answered {
+      border-color: var(--success);
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .question-number {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .question-card.answered .question-number {
+      background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+    }
+
+    .question-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gray-800);
+      line-height: 1.5;
+    }
+
+    .question-hint {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-top: 5px;
+      font-weight: 400;
+    }
+
+    /* Options */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      position: relative;
+    }
+
+    .option-item input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      background: white;
+      border: 2px solid var(--gray-200);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      color: var(--gray-700);
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .option-item input:checked + .option-label {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .option-radio {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--gray-300);
+      border-radius: 50%;
+      margin-right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .option-item input:checked + .option-label .option-radio {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .option-item input:checked + .option-label .option-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .option-points {
+      margin-left: auto;
+      background: var(--gray-100);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-500);
+    }
+
+    .option-item input:checked + .option-label .option-points {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Sex Selection for Waist */
+    .sex-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .sex-btn {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid var(--gray-200);
+      background: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .sex-btn:hover {
+      border-color: var(--primary-light);
+    }
+
+    .sex-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+      color: var(--primary-dark);
+    }
+
+    .sex-btn i {
+      font-size: 18px;
+    }
+
+    /* Calculate Button */
+    .btn-calculate {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn-calculate:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(8, 145, 178, 0.4);
+    }
+
+    .btn-calculate:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-reset {
+      width: 100%;
+      padding: 14px;
+      background: var(--gray-100);
+      color: var(--gray-600);
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 12px;
+    }
+
+    .btn-reset:hover {
+      background: var(--gray-200);
+    }
+
+    /* Running Score */
+    .running-score {
+      background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-700) 100%);
+      color: white;
+      padding: 16px 25px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .running-score-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .running-score-value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .running-score-value span {
+      font-size: 14px;
+      opacity: 0.7;
+      font-weight: 500;
+    }
+
+    /* Results Section */
+    .resultado-container {
+      display: none;
+      padding: 0 30px 30px;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .resultado-container.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .resultado-card {
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .resultado-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .resultado-card.baixo-moderado {
+      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+      border: 3px solid var(--success);
+    }
+
+    .resultado-card.alto {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 3px solid var(--warning);
+    }
+
+    .resultado-card.muito-alto {
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      border: 3px solid var(--danger);
+    }
+
+    .resultado-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .resultado-card.baixo-moderado .resultado-icon { color: var(--success); }
+    .resultado-card.alto .resultado-icon { color: var(--warning); }
+    .resultado-card.muito-alto .resultado-icon { color: var(--danger); }
+
+    .resultado-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .resultado-card.baixo-moderado .resultado-title { color: #047857; }
+    .resultado-card.alto .resultado-title { color: #b45309; }
+    .resultado-card.muito-alto .resultado-title { color: #dc2626; }
+
+    .resultado-subtitle {
+      font-size: 15px;
+      color: var(--gray-600);
+      margin-bottom: 25px;
+    }
+
+    .resultado-score-display {
+      background: rgba(255,255,255,0.8);
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 25px;
+      backdrop-filter: blur(10px);
+    }
+
+    .resultado-score-number {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--gray-800);
+    }
+
+    .resultado-score-label {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-top: 5px;
+    }
+
+    .resultado-risk-bar {
+      margin: 25px 0;
+      padding: 20px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 12px;
+    }
+
+    .risk-bar-container {
+      height: 16px;
+      background: linear-gradient(90deg, 
+        var(--success) 0%, 
+        var(--success) 45%,
+        var(--warning) 45%,
+        var(--warning) 70%,
+        var(--danger) 70%,
+        var(--danger) 100%
+      );
+      border-radius: 8px;
+      position: relative;
+      margin: 15px 0;
+    }
+
+    .risk-marker {
+      position: absolute;
+      top: -10px;
+      width: 36px;
+      height: 36px;
+      background: white;
+      border: 4px solid var(--gray-800);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      transition: left 0.5s ease;
+    }
+
+    .risk-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gray-500);
+      margin-top: 8px;
+    }
+
+    .recomendacao-box {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      text-align: left;
+      margin-top: 20px;
+      border-left: 5px solid;
+    }
+
+    .resultado-card.baixo-moderado .recomendacao-box { border-color: var(--success); }
+    .resultado-card.alto .recomendacao-box { border-color: var(--warning); }
+    .resultado-card.muito-alto .recomendacao-box { border-color: var(--danger); }
+
+    .recomendacao-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .recomendacao-text {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    .risk-percentage {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gray-100);
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: 700;
+      margin: 15px 0;
+    }
+
+    /* Tabela de Referência */
+    .referencias {
+      background: var(--gray-50);
+      padding: 30px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .referencias h3 {
+      font-size: 18px;
+      color: var(--gray-800);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .referencias h3 i {
+      color: var(--primary);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-table th,
+    .ref-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .ref-table th {
+      background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-50) 100%);
+      font-weight: 600;
+      color: var(--gray-700);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .ref-table tbody tr:hover {
+      background: var(--gray-50);
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .risk-badge.low { background: var(--success-bg); color: #047857; }
+    .risk-badge.high { background: var(--warning-bg); color: #b45309; }
+    .risk-badge.very-high { background: var(--danger-bg); color: #dc2626; }
+
+    /* Prevenção */
+    .prevencao {
+      padding: 30px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .prevencao h3 {
+      font-size: 18px;
+      color: var(--gray-800);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prevencao h3 i {
+      color: var(--success);
+    }
+
+    .prevencao-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .prevencao-item {
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+
+    .prevencao-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .prevencao-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .prevencao-text h4 {
+      font-size: 14px;
+      color: var(--gray-800);
+      margin-bottom: 4px;
+    }
+
+    .prevencao-text p {
+      font-size: 12px;
+      color: var(--gray-500);
+      line-height: 1.4;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 25px 30px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray-500);
+      border-top: 1px solid var(--gray-200);
+      background: var(--gray-50);
+      line-height: 1.6;
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 15px;
+      }
+
+      .header {
+        padding: 30px 20px;
+      }
+
+      .header h1 {
+        font-size: 22px;
+      }
+
+      .progress-container,
+      .questions-section,
+      .resultado-container,
+      .referencias,
+      .prevencao {
+        padding: 20px;
+      }
+
+      .question-card {
+        padding: 20px;
+      }
+
+      .question-text {
+        font-size: 15px;
+      }
+
+      .option-label {
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+
+      .prevencao-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sex-toggle {
+        flex-direction: column;
+      }
+
+      .resultado-score-number {
+        font-size: 40px;
+      }
+
+      .ref-table {
+        font-size: 12px;
+      }
+
+      .ref-table th,
+      .ref-table td {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-icon">
+        <i class="fas fa-heart-pulse"></i>
+      </div>
+      <h1>Calculadora FINDRISC</h1>
+      <p>Avaliação do risco de desenvolver Diabetes Mellitus Tipo 2 nos próximos 10 anos</p>
+      <div class="badge">
+        <i class="fas fa-check-circle"></i> Questionário validado internacionalmente
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-header">
+        <span class="progress-text">Progresso do questionário</span>
+        <span class="progress-count" id="progressCount">0 de 8 perguntas</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Questions Section -->
+    <div class="questions-section">
+      <!-- Running Score -->
+      <div class="running-score">
+        <span class="running-score-label">
+          <i class="fas fa-calculator"></i> Pontuação atual
+        </span>
+        <span class="running-score-value" id="runningScore">0 <span>pontos</span></span>
+      </div>
+
+      <!-- Question 1: Age -->
+      <div class="question-card" id="q1Card">
+        <div class="question-header">
+          <div class="question-number">1</div>
+          <div>
+            <div class="question-text">Qual é a sua idade?</div>
+          </div>
+        </div>
+        <div class="options-grid">
+          <div class="option-item">
+            <input type="radio" name="q1" id="q1a" value="0" onchange="updateScore()">
+            <label class="option-label" for="q1a">
+              <span class="option-radio"></span>
+              Abaixo de 45 anos
+              <span class="option-points">0 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q1" id="q1b" value="2" onchange="updateScore()">
+            <label class="option-label" for="q1b">
+              <span class="option-radio"></span>
+              45 a 54 anos
+              <span class="option-points">2 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q1" id="q1c" value="3" onchange="updateScore()">
+            <label class="option-label" for="q1c">
+              <span class="option-radio"></span>
+              55 a 64 anos
+              <span class="option-points">3 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q1" id="q1d" value="4" onchange="updateScore()">
+            <label class="option-label" for="q1d">
+              <span class="option-radio"></span>
+              65 anos ou mais
+              <span class="option-points">4 pts</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 2: BMI -->
+      <div class="question-card" id="q2Card">
+        <div class="question-header">
+          <div class="question-number">2</div>
+          <div>
+            <div class="question-text">Qual é o seu Índice de Massa Corporal (IMC)?</div>
+            <div class="question-hint">IMC = Peso (kg) ÷ Altura² (m)</div>
+          </div>
+        </div>
+        <div class="options-grid">
+          <div class="option-item">
+            <input type="radio" name="q2" id="q2a" value="0" onchange="updateScore()">
+            <label class="option-label" for="q2a">
+              <span class="option-radio"></span>
+              Menor que 25 kg/m² (Normal)
+              <span class="option-points">0 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q2" id="q2b" value="1" onchange="updateScore()">
+            <label class="option-label" for="q2b">
+              <span class="option-radio"></span>
+              25 a 29,9 kg/m² (Sobrepeso)
+              <span class="option-points">1 pt</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q2" id="q2c" value="3" onchange="updateScore()">
+            <label class="option-label" for="q2c">
+              <span class="option-radio"></span>
+              30 kg/m² ou mais (Obesidade)
+              <span class="option-points">3 pts</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 3: Waist Circumference -->
+      <div class="question-card" id="q3Card">
+        <div class="question-header">
+          <div class="question-number">3</div>
+          <div>
+            <div class="question-text">Qual é a sua circunferência abdominal?</div>
+            <div class="question-hint">Medida na altura do umbigo, abaixo das costelas</div>
+          </div>
+        </div>
+        
+        <div class="sex-toggle">
+          <button type="button" class="sex-btn active" id="sexMale" onclick="setSex('male')">
+            <i class="fas fa-mars"></i> Masculino
+          </button>
+          <button type="button" class="sex-btn" id="sexFemale" onclick="setSex('female')">
+            <i class="fas fa-venus"></i> Feminino
+          </button>
+        </div>
+
+        <!-- Male Options -->
+        <div class="options-grid" id="waistMale">
+          <div class="option-item">
+            <input type="radio" name="q3" id="q3ma" value="0" onchange="updateScore()">
+            <label class="option-label" for="q3ma">
+              <span class="option-radio"></span>
+              Menos de 94 cm
+              <span class="option-points">0 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q3" id="q3mb" value="3" onchange="updateScore()">
+            <label class="option-label" for="q3mb">
+              <span class="option-radio"></span>
+              94 a 102 cm
+              <span class="option-points">3 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q3" id="q3mc" value="4" onchange="updateScore()">
+            <label class="option-label" for="q3mc">
+              <span class="option-radio"></span>
+              Mais de 102 cm
+              <span class="option-points">4 pts</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Female Options -->
+        <div class="options-grid" id="waistFemale" style="display: none;">
+          <div class="option-item">
+            <input type="radio" name="q3" id="q3fa" value="0" onchange="updateScore()">
+            <label class="option-label" for="q3fa">
+              <span class="option-radio"></span>
+              Menos de 80 cm
+              <span class="option-points">0 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q3" id="q3fb" value="3" onchange="updateScore()">
+            <label class="option-label" for="q3fb">
+              <span class="option-radio"></span>
+              80 a 88 cm
+              <span class="option-points">3 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q3" id="q3fc" value="4" onchange="updateScore()">
+            <label class="option-label" for="q3fc">
+              <span class="option-radio"></span>
+              Mais de 88 cm
+              <span class="option-points">4 pts</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 4: Physical Activity -->
+      <div class="question-card" id="q4Card">
+        <div class="question-header">
+          <div class="question-number">4</div>
+          <div>
+            <div class="question-text">Você pratica atividade física por pelo menos 30 minutos diariamente?</div>
+            <div class="question-hint">Inclui atividades no trabalho, lazer ou vida diária</div>
+          </div>
+        </div>
+        <div class="options-grid">
+          <div class="option-item">
+            <input type="radio" name="q4" id="q4a" value="0" onchange="updateScore()">
+            <label class="option-label" for="q4a">
+              <span class="option-radio"></span>
+              Sim
+              <span class="option-points">0 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q4" id="q4b" value="2" onchange="updateScore()">
+            <label class="option-label" for="q4b">
+              <span class="option-radio"></span>
+              Não
+              <span class="option-points">2 pts</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 5: Fruits and Vegetables -->
+      <div class="question-card" id="q5Card">
+        <div class="question-header">
+          <div class="question-number">5</div>
+          <div>
+            <div class="question-text">Com que frequência você come verduras, legumes e frutas?</div>
+          </div>
+        </div>
+        <div class="options-grid">
+          <div class="option-item">
+            <input type="radio" name="q5" id="q5a" value="0" onchange="updateScore()">
+            <label class="option-label" for="q5a">
+              <span class="option-radio"></span>
+              Todos os dias
+              <span class="option-points">0 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q5" id="q5b" value="1" onchange="updateScore()">
+            <label class="option-label" for="q5b">
+              <span class="option-radio"></span>
+              Não como todos os dias
+              <span class="option-points">1 pt</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 6: Blood Pressure Medication -->
+      <div class="question-card" id="q6Card">
+        <div class="question-header">
+          <div class="question-number">6</div>
+          <div>
+            <div class="question-text">Você toma ou já tomou regularmente medicação para pressão alta?</div>
+          </div>
+        </div>
+        <div class="options-grid">
+          <div class="option-item">
+            <input type="radio" name="q6" id="q6a" value="0" onchange="updateScore()">
+            <label class="option-label" for="q6a">
+              <span class="option-radio"></span>
+              Não
+              <span class="option-points">0 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q6" id="q6b" value="2" onchange="updateScore()">
+            <label class="option-label" for="q6b">
+              <span class="option-radio"></span>
+              Sim
+              <span class="option-points">2 pts</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 7: High Blood Glucose History -->
+      <div class="question-card" id="q7Card">
+        <div class="question-header">
+          <div class="question-number">7</div>
+          <div>
+            <div class="question-text">Você já teve glicemia (açúcar no sangue) elevada?</div>
+            <div class="question-hint">Ex: em exame de rotina, durante uma doença ou na gravidez</div>
+          </div>
+        </div>
+        <div class="options-grid">
+          <div class="option-item">
+            <input type="radio" name="q7" id="q7a" value="0" onchange="updateScore()">
+            <label class="option-label" for="q7a">
+              <span class="option-radio"></span>
+              Não
+              <span class="option-points">0 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q7" id="q7b" value="5" onchange="updateScore()">
+            <label class="option-label" for="q7b">
+              <span class="option-radio"></span>
+              Sim
+              <span class="option-points">5 pts</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 8: Family History -->
+      <div class="question-card" id="q8Card">
+        <div class="question-header">
+          <div class="question-number">8</div>
+          <div>
+            <div class="question-text">Algum membro da sua família foi diagnosticado com diabetes?</div>
+            <div class="question-hint">Considera-se apenas parentes consanguíneos (tipo 1 ou tipo 2)</div>
+          </div>
+        </div>
+        <div class="options-grid">
+          <div class="option-item">
+            <input type="radio" name="q8" id="q8a" value="0" onchange="updateScore()">
+            <label class="option-label" for="q8a">
+              <span class="option-radio"></span>
+              Não
+              <span class="option-points">0 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q8" id="q8b" value="3" onchange="updateScore()">
+            <label class="option-label" for="q8b">
+              <span class="option-radio"></span>
+              Sim: avós, tios ou primos de primeiro grau
+              <span class="option-points">3 pts</span>
+            </label>
+          </div>
+          <div class="option-item">
+            <input type="radio" name="q8" id="q8c" value="5" onchange="updateScore()">
+            <label class="option-label" for="q8c">
+              <span class="option-radio"></span>
+              Sim: pais, irmãos ou filhos
+              <span class="option-points">5 pts</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-calculate" id="btnCalculate" onclick="calcularResultado()" disabled>
+        <i class="fas fa-chart-pie"></i>
+        Calcular Meu Risco
+      </button>
+
+      <button class="btn-reset" onclick="resetForm()">
+        <i class="fas fa-redo-alt"></i>
+        Reiniciar Questionário
+      </button>
+    </div>
+
+    <!-- Results Section -->
+    <div class="resultado-container" id="resultadoContainer">
+      <div class="resultado-card" id="resultadoCard">
+        <div class="resultado-icon" id="resultadoIcon"></div>
+        <div class="resultado-title" id="resultadoTitle"></div>
+        <div class="resultado-subtitle" id="resultadoSubtitle"></div>
+        
+        <div class="resultado-score-display">
+          <div class="resultado-score-number" id="resultadoScore"></div>
+          <div class="resultado-score-label">pontos no FINDRISC</div>
+        </div>
+
+        <div class="risk-percentage" id="riskPercentage">
+          <i class="fas fa-chart-line"></i>
+          <span id="riskPercentageText"></span>
+        </div>
+
+        <div class="resultado-risk-bar">
+          <div style="font-size: 12px; color: var(--gray-500); margin-bottom: 8px;">Escala de Risco</div>
+          <div class="risk-bar-container">
+            <div class="risk-marker" id="riskMarker"></div>
+          </div>
+          <div class="risk-labels">
+            <span>0 pts</span>
+            <span>Baixo/Moderado</span>
+            <span>Alto</span>
+            <span>26 pts</span>
+          </div>
+        </div>
+
+        <div class="recomendacao-box">
+          <div class="recomendacao-title">
+            <i class="fas fa-stethoscope"></i>
+            Recomendação de Rastreamento
+          </div>
+          <div class="recomendacao-text" id="recomendacaoText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reference Table -->
+    <div class="referencias">
+      <h3>
+        <i class="fas fa-table"></i>
+        Interpretação dos Resultados
+      </h3>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Pontuação</th>
+            <th>Classificação</th>
+            <th>Risco em 10 anos</th>
+            <th>Conduta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0 - 14</strong></td>
+            <td><span class="risk-badge low">Baixo a Moderado</span></td>
+            <td>1 - 17%</td>
+            <td>Sem necessidade de rastreamento laboratorial</td>
+          </tr>
+          <tr>
+            <td><strong>15 - 20</strong></td>
+            <td><span class="risk-badge high">Alto</span></td>
+            <td>~33%</td>
+            <td>Rastreamento com HbA1c a cada 3-5 anos</td>
+          </tr>
+          <tr>
+            <td><strong>≥ 21</strong></td>
+            <td><span class="risk-badge very-high">Muito Alto</span></td>
+            <td>~50%</td>
+            <td>Rastreamento anual com HbA1c</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Prevention Tips -->
+    <div class="prevencao">
+      <h3>
+        <i class="fas fa-shield-heart"></i>
+        Como Reduzir seu Risco de Diabetes
+      </h3>
+      <div class="prevencao-grid">
+        <div class="prevencao-item">
+          <div class="prevencao-icon">
+            <i class="fas fa-weight-scale"></i>
+          </div>
+          <div class="prevencao-text">
+            <h4>Controle do Peso</h4>
+            <p>Perda de 5-7% do peso corporal reduz significativamente o risco</p>
+          </div>
+        </div>
+        <div class="prevencao-item">
+          <div class="prevencao-icon">
+            <i class="fas fa-person-running"></i>
+          </div>
+          <div class="prevencao-text">
+            <h4>Atividade Física</h4>
+            <p>Pelo menos 150 min/semana de exercício moderado</p>
+          </div>
+        </div>
+        <div class="prevencao-item">
+          <div class="prevencao-icon">
+            <i class="fas fa-apple-whole"></i>
+          </div>
+          <div class="prevencao-text">
+            <h4>Alimentação Saudável</h4>
+            <p>Dieta rica em fibras, frutas, verduras e grãos integrais</p>
+          </div>
+        </div>
+        <div class="prevencao-item">
+          <div class="prevencao-icon">
+            <i class="fas fa-smoking-ban"></i>
+          </div>
+          <div class="prevencao-text">
+            <h4>Evitar Tabagismo</h4>
+            <p>O tabagismo aumenta o risco de diabetes tipo 2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>
+        <i class="fas fa-info-circle"></i>
+        <strong>Fonte:</strong> Finnish Diabetes Risk Score (FINDRISC) - Lindström & Tuomilehto<br>
+        Validado pela Canadian Task Force on Preventive Health Care (CTFPHC)
+      </p>
+      <p style="margin-top: 10px;">
+        <i class="fas fa-exclamation-triangle"></i>
+        Esta ferramenta é para rastreamento de adultos assintomáticos. Não substitui avaliação médica profissional.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    let currentSex = 'male';
+
+    function setSex(sex) {
+      currentSex = sex;
+      
+      // Update buttons
+      document.getElementById('sexMale').classList.toggle('active', sex === 'male');
+      document.getElementById('sexFemale').classList.toggle('active', sex === 'female');
+      
+      // Show/hide options
+      document.getElementById('waistMale').style.display = sex === 'male' ? 'flex' : 'none';
+      document.getElementById('waistFemale').style.display = sex === 'female' ? 'flex' : 'none';
+      
+      // Clear waist selection when changing sex
+      document.querySelectorAll('input[name="q3"]').forEach(input => input.checked = false);
+      
+      updateScore();
+    }
+
+    function updateScore() {
+      let totalScore = 0;
+      let answeredCount = 0;
+      const totalQuestions = 8;
+
+      // Calculate score and count answered questions
+      for (let i = 1; i <= 8; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        const card = document.getElementById(`q${i}Card`);
+        
+        if (selected) {
+          totalScore += parseInt(selected.value);
+          answeredCount++;
+          card.classList.add('answered');
+        } else {
+          card.classList.remove('answered');
+        }
+      }
+
+      // Update running score
+      document.getElementById('runningScore').innerHTML = `${totalScore} <span>pontos</span>`;
+
+      // Update progress bar
+      const progress = (answeredCount / totalQuestions) * 100;
+      document.getElementById('progressFill').style.width = `${progress}%`;
+      document.getElementById('progressCount').textContent = `${answeredCount} de ${totalQuestions} perguntas`;
+
+      // Enable/disable calculate button
+      const btnCalculate = document.getElementById('btnCalculate');
+      btnCalculate.disabled = answeredCount < totalQuestions;
+    }
+
+    function calcularResultado() {
+      let totalScore = 0;
+
+      // Calculate total score
+      for (let i = 1; i <= 8; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) {
+          totalScore += parseInt(selected.value);
+        }
+      }
+
+      // Determine risk category
+      let categoria, titulo, subtitulo, icone, risco, recomendacao, markerPosition;
+
+      if (totalScore <= 14) {
+        categoria = 'baixo-moderado';
+        titulo = 'Risco Baixo a Moderado';
+        subtitulo = 'Seu risco de desenvolver diabetes nos próximos 10 anos é baixo';
+        icone = '<i class="fas fa-shield-check"></i>';
+        risco = '1 a 17% de chance';
+        recomendacao = `<strong>Não há necessidade de rastreamento laboratorial</strong> para diabetes tipo 2 neste momento. 
+          Continue mantendo hábitos de vida saudáveis e repita esta avaliação de risco a cada 3-5 anos.`;
+        markerPosition = (totalScore / 26) * 100;
+      } else if (totalScore <= 20) {
+        categoria = 'alto';
+        titulo = 'Risco Alto';
+        subtitulo = 'Você tem risco aumentado de desenvolver diabetes';
+        icone = '<i class="fas fa-exclamation-triangle"></i>';
+        risco = 'Aproximadamente 33% de chance';
+        recomendacao = `<strong>Recomenda-se rastreamento a cada 3-5 anos</strong> com dosagem de Hemoglobina Glicada (HbA1c). 
+          Procure um médico para avaliação e orientações sobre mudanças no estilo de vida que podem reduzir seu risco.`;
+        markerPosition = (totalScore / 26) * 100;
+      } else {
+        categoria = 'muito-alto';
+        titulo = 'Risco Muito Alto';
+        subtitulo = 'Seu risco de desenvolver diabetes é significativamente elevado';
+        icone = '<i class="fas fa-triangle-exclamation"></i>';
+        risco = 'Aproximadamente 50% de chance';
+        recomendacao = `<strong>Recomenda-se rastreamento ANUAL</strong> com dosagem de Hemoglobina Glicada (HbA1c). 
+          É fundamental procurar acompanhamento médico para avaliação detalhada e implementação de medidas preventivas intensivas.`;
+        markerPosition = Math.min((totalScore / 26) * 100, 95);
+      }
+
+      // Update result UI
+      const container = document.getElementById('resultadoContainer');
+      const card = document.getElementById('resultadoCard');
+      
+      container.classList.add('show');
+      card.className = `resultado-card ${categoria}`;
+      
+      document.getElementById('resultadoIcon').innerHTML = icone;
+      document.getElementById('resultadoTitle').textContent = titulo;
+      document.getElementById('resultadoSubtitle').textContent = subtitulo;
+      document.getElementById('resultadoScore').textContent = totalScore;
+      document.getElementById('riskPercentageText').textContent = `${risco} em 10 anos`;
+      document.getElementById('recomendacaoText').innerHTML = recomendacao;
+      
+      // Update risk marker position
+      document.getElementById('riskMarker').style.left = `${markerPosition}%`;
+
+      // Scroll to results
+      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetForm() {
+      // Clear all radio buttons
+      document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.checked = false;
+      });
+
+      // Reset sex selection
+      setSex('male');
+
+      // Reset all card states
+      for (let i = 1; i <= 8; i++) {
+        document.getElementById(`q${i}Card`).classList.remove('answered');
+      }
+
+      // Reset score and progress
+      document.getElementById('runningScore').innerHTML = '0 <span>pontos</span>';
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('progressCount').textContent = '0 de 8 perguntas';
+      
+      // Disable calculate button
+      document.getElementById('btnCalculate').disabled = true;
+
+      // Hide results
+      document.getElementById('resultadoContainer').classList.remove('show');
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      updateScore();
+    });
+  </script>
+</body>
+</html>
